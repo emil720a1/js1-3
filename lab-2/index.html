@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Лаб 2 — Конструктор резюме</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<span class="badge">Лабораторна робота №2</span>
+<h1>Конструктор резюме</h1>
+<p class="sub">ООП · Класи · DOM · Замикання · localStorage</p>
+</header>
+
+<main class="wrap">
+<!-- ===== ФОРМА ВВЕДЕННЯ ===== -->
+<section class="sec" id="form-section">
+<div class="sh"><span class="n">📝</span><h2>Введення даних</h2></div>
+
+<div class="form-grid">
+<fieldset class="field-group">
+<legend>Особисті дані</legend>
+<label>Ім'я <input type="text" id="f-name" placeholder="Іван Петренко"></label>
+<label>Вік <input type="number" id="f-age" placeholder="25"></label>
+<label>Email <input type="email" id="f-email" placeholder="ivan@mail.com"></label>
+<label>Телефон <input type="tel" id="f-phone" placeholder="+380..."></label>
+<label>Місто <input type="text" id="f-city" placeholder="Київ"></label>
+<label>Про себе <textarea id="f-about" rows="3" placeholder="Коротко про себе..."></textarea></label>
+</fieldset>
+
+<fieldset class="field-group">
+<legend>Освіта</legend>
+<label>Заклад <input type="text" id="f-edu-inst" placeholder="КПІ"></label>
+<label>Спеціальність <input type="text" id="f-edu-spec" placeholder="Комп'ютерні науки"></label>
+<label>Роки <input type="text" id="f-edu-years" placeholder="2019-2023"></label>
+</fieldset>
+
+<fieldset class="field-group">
+<legend>Досвід роботи</legend>
+<label>Компанія <input type="text" id="f-exp-company" placeholder="SoftServe"></label>
+<label>Посада <input type="text" id="f-exp-position" placeholder="Junior Developer"></label>
+<label>Роки <input type="text" id="f-exp-years" placeholder="2023-2025"></label>
+<label>Опис <textarea id="f-exp-desc" rows="2" placeholder="Обов'язки..."></textarea></label>
+</fieldset>
+
+<fieldset class="field-group">
+<legend>Навички</legend>
+<label>Навички (через кому) <input type="text" id="f-skills" placeholder="JavaScript, HTML, CSS, Git"></label>
+</fieldset>
+</div>
+
+<div class="btn-row">
+<button class="btn primary" id="btn-generate">✨ Створити резюме</button>
+<button class="btn secondary" id="btn-prompt">💬 Ввести через prompt</button>
+<button class="btn secondary" id="btn-load">📂 Завантажити з localStorage</button>
+<button class="btn danger" id="btn-clear">🗑 Очистити</button>
+</div>
+<div id="errors" class="errors"></div>
+</section>
+
+<!-- ===== ПРЕВЬЮ РЕЗЮМЕ ===== -->
+<section class="sec" id="resume-section" style="display:none">
+<div class="sh"><span class="n">📄</span><h2>Готове резюме</h2></div>
+<div id="resume-output" class="resume"></div>
+<div class="btn-row">
+<button class="btn primary" id="btn-save">💾 Зберегти в localStorage</button>
+<button class="btn secondary" id="btn-edit">✏️ Редагувати</button>
+<button class="btn secondary" onclick="window.print()">📄 PDF</button>
+</div>
+</section>
+
+<!-- ===== ДОКУМЕНТАЦІЯ ===== -->
+<section class="sec" id="docs">
+<div class="sh"><span class="n">📚</span><h2>Документація</h2></div>
+<div class="doc-grid">
+<div class="doc-card">
+<h3>Архітектура</h3>
+<p>Проєкт побудований на ES6 класах: <code>PersonalInfo</code>, <code>Education</code>, <code>Experience</code>, <code>Skills</code>, <code>Resume</code>. Клас <code>ResumeSection</code> — базовий з геттерами/сеттерами.</p>
+</div>
+<div class="doc-card">
+<h3>Замикання & Каррінг</h3>
+<p>Функція <code>createValidator</code> використовує замикання. <code>curryTransform</code> дозволяє послідовно застосовувати перетворення типів.</p>
+</div>
+<div class="doc-card">
+<h3>Валідація</h3>
+<p>Перевіряються: порожні поля, коректність email, числовий вік (1–120). Помилки виводяться у блок під формою.</p>
+</div>
+<div class="doc-card">
+<h3>localStorage</h3>
+<p>Дані серіалізуються у JSON. Можна зберегти, завантажити та очистити резюме між сесіями.</p>
+</div>
+</div>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

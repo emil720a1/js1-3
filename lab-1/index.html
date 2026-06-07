@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Лаб 1 — Основи JavaScript</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<span class="badge">Практична робота №1</span>
+<h1>Основи JavaScript</h1>
+<p class="sub">DevTools · Змінні · Типи даних · Strict Mode</p>
+</header>
+<main class="wrap">
+
+<section class="sec" id="s1">
+<div class="sh"><span class="n">1</span><h2>Підключення JS</h2></div>
+<h3>Вбудований скрипт</h3>
+<pre class="code"><span class="t">&lt;script&gt;</span>
+  console.log("Hello!");
+<span class="t">&lt;/script&gt;</span></pre>
+<h3>Зовнішній файл</h3>
+<pre class="code"><span class="t">&lt;script src="script.js"&gt;&lt;/script&gt;</span></pre>
+<div class="tip">💡 Зовнішні файли спрощують підтримку коду</div>
+</section>
+
+<section class="sec" id="s2">
+<div class="sh"><span class="n">2</span><h2>DevTools</h2></div>
+<p>Chrome: <kbd>F12</kbd> → Console · Firefox: <kbd>F12</kbd> · Safari: <kbd>⌥⌘C</kbd></p>
+<pre class="code">console.log("Test DevTools");</pre>
+</section>
+
+<section class="sec" id="s3">
+<div class="sh"><span class="n">3</span><h2>"use strict"</h2></div>
+<pre class="code"><span class="c">// Без strict — працює, але небезпечно:</span>
+x = 10;
+
+<span class="c">// З strict — помилка!</span>
+"use strict";
+x = 10; <span class="c">// ReferenceError</span></pre>
+</section>
+
+<section class="sec" id="s4">
+<div class="sh"><span class="n">4</span><h2>Змінні</h2></div>
+<pre class="code"><span class="k">let</span> age = 25;      <span class="c">// змінювана</span>
+<span class="k">const</span> PI = 3.14;   <span class="c">// константа</span>
+<span class="k">var</span> name = "John"; <span class="c">// застарілий</span></pre>
+<table><thead><tr><th>Слово</th><th>Область</th><th>Зміна</th></tr></thead>
+<tbody>
+<tr><td>let</td><td>Блокова</td><td>✅</td></tr>
+<tr><td>const</td><td>Блокова</td><td>❌</td></tr>
+<tr><td>var</td><td>Функціональна</td><td>✅</td></tr>
+</tbody></table>
+</section>
+
+<section class="sec" id="s5">
+<div class="sh"><span class="n">5</span><h2>Типи даних</h2></div>
+<div class="grid8">
+<div class="tc"><b>number</b><br>42, 3.14</div>
+<div class="tc"><b>string</b><br>"hello"</div>
+<div class="tc"><b>boolean</b><br>true/false</div>
+<div class="tc"><b>null</b><br>null</div>
+<div class="tc"><b>undefined</b><br>undefined</div>
+<div class="tc"><b>object</b><br>{}, []</div>
+<div class="tc"><b>symbol</b><br>Symbol()</div>
+<div class="tc"><b>bigint</b><br>123n</div>
+</div>
+<pre class="code">console.log(<span class="k">typeof</span> 42);        <span class="c">// "number"</span>
+console.log(<span class="k">typeof</span> "Hello");   <span class="c">// "string"</span>
+console.log(<span class="k">typeof</span> null);      <span class="c">// "object" ⚠️</span>
+
+Number("123")  <span class="c">// 123</span>
+String(123)    <span class="c">// "123"</span>
+Boolean(0)     <span class="c">// false</span></pre>
+</section>
+
+<section class="sec" id="s6">
+<div class="sh"><span class="n">6</span><h2>Взаємодія з користувачем</h2></div>
+<pre class="code">alert("Welcome!");
+<span class="k">let</span> name = prompt("Ваше ім'я:");
+<span class="k">let</span> ok = confirm("Впевнені?");</pre>
+</section>
+
+<section class="sec" id="s7">
+<div class="sh"><span class="n">7</span><h2>Комплексна анкета</h2></div>
+<p>Програма збирає дані, перетворює типи, перевіряє повноліття.</p>
+<button class="btn" id="run-survey">▶ Запустити анкету</button>
+<div id="survey-result"></div>
+</section>
+
+<section class="sec" id="s8">
+<div class="sh"><span class="n">8</span><h2>Event Loop & Рушії</h2></div>
+<div class="diagram">
+<div class="flow">
+<div class="fb hl">Call Stack</div><span>→</span>
+<div class="fb">Web APIs</div><span>→</span>
+<div class="fb">Callback Queue</div><span>→</span>
+<div class="fb hl">Event Loop</div>
+</div>
+</div>
+<div class="engines">
+<div class="eng"><b>⚡ V8</b> — Google (Chrome, Node.js) — <a href="https://v8.dev/">v8.dev</a></div>
+<div class="eng"><b>🔥 SpiderMonkey</b> — Mozilla (Firefox) — <a href="https://spidermonkey.dev/">spidermonkey.dev</a></div>
+</div>
+</section>
+
+<section class="sec" id="s9">
+<div class="sh"><span class="n">9</span><h2>Контрольні запитання</h2></div>
+<ol class="ql">
+<li>Чому typeof null → "object"?</li>
+<li>Різниця між let, const, var?</li>
+<li>Неоголошена змінна у strict mode?</li>
+<li>Як працює перетворення типів?</li>
+<li>Переваги strict mode?</li>
+</ol>
+</section>
+
+<section class="sec" id="s10">
+<div class="sh"><span class="n">📚</span><h2>Ресурси</h2></div>
+<div class="res">
+<a href="https://developer.mozilla.org/uk/docs/Web/JavaScript/Guide" target="_blank">MDN — JavaScript Basics</a>
+<a href="https://github.com/getify/You-Dont-Know-JS" target="_blank">You Don't Know JS</a>
+<a href="https://v8.dev/" target="_blank">V8 Official</a>
+</div>
+</section>
+</main>
+
+<button class="print-btn" onclick="window.print()">📄 PDF</button>
+<script src="script.js"></script>
+</body>
+</html>
