@@ -1,0 +1,23 @@
+.panel { margin-bottom: 24px; }
+.title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: #fff; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.item {
+  display: flex; align-items: center; gap: 12px;
+  background: #1a1d27; border: 1px solid #2e3345; border-radius: 12px;
+  padding: 12px 16px; cursor: pointer; font-family: inherit;
+  color: #8b90a5; transition: border-color 0.2s, transform 0.15s;
+  text-align: left; width: 100%;
+
+  &:hover:not(:disabled) { border-color: #6c63ff; transform: translateX(4px); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+  &.affordable { border-color: rgba(74, 222, 128, 0.3); }
+  &.affordable .cost { color: #4ade80; }
+}
+
+.icon { font-size: 24px; }
+.info { flex: 1; }
+.info strong { color: #e4e7f1; font-size: 14px; display: block; }
+.info small { font-size: 12px; }
+.level { color: #8b83ff; font-weight: 400; margin-left: 6px; }
+.cost { font-size: 14px; font-weight: 700; color: #fbbf24; white-space: nowrap; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Фільмова база — Lab 4-6</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<span class="badge">Лабораторна 4-6</span>
+<h1>🎬 Фільмова база</h1>
+<p class="sub">Async/Await · Fetch API · ES6+ · DOM · Фільтрація & Сортування</p>
+</header>
+
+<main class="wrap">
+<!-- Controls -->
+<section class="controls">
+<div class="search-box">
+<input type="text" id="search" placeholder="🔍 Пошук за назвою..." autocomplete="off">
+</div>
+<div class="filter-row">
+<select id="genre-filter">
+<option value="">Всі жанри</option>
+</select>
+<select id="sort-select">
+<option value="name-asc">Назва А→Я</option>
+<option value="name-desc">Назва Я→А</option>
+<option value="rating-desc">Рейтинг ↓</option>
+<option value="rating-asc">Рейтинг ↑</option>
+</select>
+<span class="count" id="count"></span>
+</div>
+</section>
+
+<!-- Loading / Error -->
+<div id="loading" class="loading">
+<div class="spinner"></div>
+<p>Завантаження фільмів...</p>
+</div>
+<div id="error" class="error" style="display:none"></div>
+
+<!-- Cards Grid -->
+<div id="grid" class="grid"></div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

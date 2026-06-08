@@ -1,0 +1,38 @@
+.panel { margin-bottom: 24px; }
+.title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: #fff; }
+
+.actions { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.caseBtn, .wheelBtn {
+  flex: 1; padding: 14px; border: 1px solid #2e3345; border-radius: 12px;
+  background: #1a1d27; color: #e4e7f1; font-family: inherit; font-size: 14px;
+  font-weight: 600; cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+  &:hover:not(:disabled) { border-color: #6c63ff; transform: translateY(-2px); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+  small { display: block; font-size: 11px; color: #8b90a5; margin-top: 4px; font-weight: 400; }
+}
+
+.reward {
+  background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between;
+  align-items: center; font-size: 14px; color: #4ade80; font-weight: 600; margin-bottom: 10px;
+  animation: fadeIn 0.3s;
+}
+
+.antiBonus {
+  background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 10px; padding: 12px 16px; color: #f87171; margin-bottom: 10px;
+  animation: shake 0.4s;
+  strong { display: block; margin-bottom: 4px; }
+  p { font-size: 13px; }
+}
+
+.booster {
+  background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 10px; padding: 12px 16px; color: #a78bfa; font-weight: 600;
+  animation: pulse 1s infinite;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
